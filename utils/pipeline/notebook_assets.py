@@ -45,7 +45,9 @@ def _short_code_title(code: str, fallback: str) -> str:
     return fallback
 
 
-def execute_notebook_and_collect_assets(notebook_path: Path, output_dir: Path) -> Dict[str, Any]:
+def execute_notebook_and_collect_assets(
+    notebook_path: Path, output_dir: Path, verbose: bool = True
+) -> Dict[str, Any]:
     try:
         import nbformat
         from nbclient import NotebookClient
@@ -56,6 +58,8 @@ def execute_notebook_and_collect_assets(notebook_path: Path, output_dir: Path) -
         ) from exc
 
     # Avoid noisy warning during read; we normalize missing IDs immediately after.
+    if verbose:
+        print("      reading notebook file...", flush=True)
     with warnings.catch_warnings():
         warnings.filterwarnings("ignore", message=".*Cell is missing an id field.*")
         with notebook_path.open("r", encoding="utf-8") as f:
@@ -70,6 +74,8 @@ def execute_notebook_and_collect_assets(notebook_path: Path, output_dir: Path) -
     if sys.platform.startswith("win") and hasattr(asyncio, "WindowsSelectorEventLoopPolicy"):
         asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
 
+    if verbose:
+        print("      executing notebook cells...", flush=True)
     client = NotebookClient(
         nb=nb,
         timeout=1200,
@@ -81,6 +87,8 @@ def execute_notebook_and_collect_assets(notebook_path: Path, output_dir: Path) -
     executed_notebook_path = output_dir / f"{notebook_path.stem}_executed.ipynb"
     with executed_notebook_path.open("w", encoding="utf-8") as f:
         nbformat.write(nb, f)
+    if verbose:
+        print(f"      saved executed notebook: {executed_notebook_path}", flush=True)
 
     figures_dir = output_dir / "generated_figures"
     figures_dir.mkdir(parents=True, exist_ok=True)
@@ -149,6 +157,12 @@ def execute_notebook_and_collect_assets(notebook_path: Path, output_dir: Path) -
                     "output_excerpt": output_excerpt[:1200],
                 }
             )
+
+    if verbose:
+        print(
+            f"      extracted {len(figure_metadata)} figures and {len(execution_results)} result snippets",
+            flush=True,
+        )
 
     return {
         "executed_notebook_path": str(executed_notebook_path),

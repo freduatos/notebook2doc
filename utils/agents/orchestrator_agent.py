@@ -12,11 +12,11 @@ from utils.agents.word_document_generation_agent import WordDocumentGenerationAg
 
 
 class OrchestratorAgent:
-    def __init__(self, client: OpenAI, model: str) -> None:
+    def __init__(self, client: OpenAI, model: str, figure_model: str | None = None) -> None:
         self.analysis_agent = NotebookAnalysisAgent(client=client, model=model)
         self.planning_agent = PlanningAgent(client=client, model=model)
         self.word_agent = WordDocumentGenerationAgent(client=client, model=model)
-        self.figure_desc_agent = FigureDescriptionAgent(client=client, model=model)
+        self.figure_desc_agent = FigureDescriptionAgent(client=client, model=figure_model or model)
 
     def run(self, notebook_context: str) -> Dict[str, Any]:
         analysis = self.analysis_agent.run(notebook_context=notebook_context)
