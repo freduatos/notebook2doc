@@ -1,0 +1,317 @@
+{
+  "analysis": {
+    "project_title": "Customer Churn Model Lifecycle",
+    "problem_background": "Customer churn means customers stop using a service. For subscription businesses, churn reduces revenue and makes growth harder. A churn model helps a team identify customers at risk so they can provide retention actions early.",
+    "why_this_model": "We use logistic regression because it is simple, interpretable, and works well for binary classification.",
+    "dataset_summary": "The sample dataset is in the same folder: `sample_customer_churn.csv`.",
+    "data_preparation_steps": [
+      "Dropped 'customer_id' column from the dataset.",
+      "Separated features from the target variable 'is_churn'.",
+      "Defined numeric and categorical features for preprocessing.",
+      "Applied StandardScaler to numeric features and OneHotEncoder to categorical features.",
+      "Split the dataset into training and testing sets."
+    ],
+    "training_steps": [
+      "Created a pipeline with preprocessing and logistic regression model.",
+      "Fitted the model on the training set and predicted on the test set."
+    ],
+    "evaluation_metrics": [
+      "Accuracy",
+      "ROC AUC",
+      "Classification report"
+    ],
+    "figures_found": [
+      "Class Distribution (0=Stay, 1=Churn)",
+      "Confusion Matrix",
+      "ROC Curve"
+    ],
+    "discussion_points": [
+      "The workflow covers loading, preparation, training, evaluation, and interpretation.",
+      "For production use, collect larger data and add stronger validation."
+    ],
+    "code_highlights": [
+      {
+        "label": "Model Training",
+        "snippet": "model.fit(X_train, y_train)"
+      },
+      {
+        "label": "Accuracy Calculation",
+        "snippet": "acc = accuracy_score(y_test, y_pred)"
+      }
+    ]
+  },
+  "plan": {
+    "document_title": "Customer Churn Model Lifecycle Documentation",
+    "audience": "Data Scientists and Business Analysts",
+    "objective": "To provide a comprehensive guide on the development, evaluation, and application of the Customer Churn Model using logistic regression.",
+    "sections": [
+      {
+        "heading": "1. Introduction",
+        "purpose": "To provide context about customer churn and the significance of the model.",
+        "key_points": [
+          "Definition of customer churn and its impact on subscription businesses.",
+          "Importance of a churn model for early retention actions."
+        ]
+      },
+      {
+        "heading": "2. Model Selection",
+        "purpose": "To justify the choice of logistic regression for this model.",
+        "key_points": [
+          "Simplicity and interpretability of logistic regression.",
+          "Suitability for binary classification tasks."
+        ]
+      },
+      {
+        "heading": "3. Dataset Overview",
+        "purpose": "To provide a summary and specifics of the dataset used in the analysis.",
+        "key_points": [
+          "Location of dataset file: `sample_customer_churn.csv`.",
+          "Brief overview of data characteristics."
+        ]
+      },
+      {
+        "heading": "4. Data Preparation",
+        "purpose": "To outline the steps involved in preparing the dataset for modeling.",
+        "key_points": [
+          "Dropping irrelevant columns and separating features and target variable.",
+          "Preprocessing techniques used for numeric and categorical features."
+        ]
+      },
+      {
+        "heading": "5. Model Training",
+        "purpose": "To detail the training process of the logistic regression model.",
+        "key_points": [
+          "Creating a robust training pipeline.",
+          "Fitting the model on the training dataset."
+        ]
+      },
+      {
+        "heading": "6. Model Evaluation",
+        "purpose": "To discuss the metrics used for evaluating the model's performance.",
+        "key_points": [
+          "Overview of metrics: Accuracy, ROC AUC, Classification report.",
+          "Importance of these metrics in assessing model effectiveness."
+        ]
+      },
+      {
+        "heading": "7. Results and Figures",
+        "purpose": "To present the visual results of the model evaluation.",
+        "key_points": [
+          "Class distribution analysis.",
+          "Interpretation of confusion matrix and ROC curve."
+        ]
+      },
+      {
+        "heading": "8. Discussion and Future Work",
+        "purpose": "To discuss insights gained from the model and future considerations.",
+        "key_points": [
+          "Overview of the entire model lifecycle from loading to interpretation.",
+          "Recommendations for production use, including data scale and validation techniques."
+        ]
+      },
+      {
+        "heading": "9. Code Highlights",
+        "purpose": "To provide key code snippets for essential model operations.",
+        "key_points": [
+          "Snippet for model training: `model.fit(X_train, y_train)`.",
+          "Snippet for accuracy calculation: `acc = accuracy_score(y_test, y_pred)`."
+        ]
+      }
+    ],
+    "appendix_items": [
+      "Sample dataset structure and description.",
+      "Additional resources for logistic regression.",
+      "Glossary of terms used in the documentation."
+    ]
+  },
+  "content": {
+    "title": "Customer Churn Model Lifecycle Documentation",
+    "subtitle": "A Comprehensive Guide for Data Scientists and Business Analysts",
+    "sections": [
+      {
+        "heading": "1. Introduction",
+        "paragraphs": [
+          "Customer churn refers to the phenomenon where customers discontinue using a service. In subscription-based businesses, high churn rates can significantly impact revenue and hinder growth. Implementing a reliable churn model allows companies to proactively identify customers who may be at risk of leaving, enabling targeted retention strategies.",
+          "The significance of a churn model cannot be understated, as it equips teams with the insights needed to take timely retention actions, ultimately aiming to improve customer lifetime value."
+        ],
+        "bullets": [
+          "Definition of customer churn and its impact on subscription businesses.",
+          "Importance of a churn model for early retention actions."
+        ]
+      },
+      {
+        "heading": "2. Model Selection",
+        "paragraphs": [
+          "Logistic regression has been chosen for this model due to its simplicity and interpretability. The model is particularly effective for binary classification tasks, such as predicting whether a customer will churn or remain.",
+          "This choice enables not just predictive accuracy but also provides a clear understanding of how input features impact the likelihood of churn."
+        ],
+        "bullets": [
+          "Simplicity and interpretability of logistic regression.",
+          "Suitability for binary classification tasks."
+        ]
+      },
+      {
+        "heading": "3. Dataset Overview",
+        "paragraphs": [
+          "The analysis uses a sample dataset aptly named sample_customer_churn.csv, located within the project directory. This dataset comprises various features relevant to customer demographics and behaviors.",
+          "A preliminary examination of the dataset reveals diverse characteristics that are instrumental in predicting customer churn."
+        ],
+        "bullets": [
+          "Location of dataset file: `sample_customer_churn.csv`.",
+          "Brief overview of data characteristics."
+        ]
+      },
+      {
+        "heading": "4. Data Preparation",
+        "paragraphs": [
+          "Data preparation is a critical phase in the modeling process. It involves the elimination of irrelevant columns, specifically dropping the 'customer_id' column, and separating the features from the target variable, 'is_churn'.",
+          "Moreover, preprocessing techniques, such as StandardScaler for numeric features and OneHotEncoder for categorical features, are employed to enhance model performance."
+        ],
+        "bullets": [
+          "Dropping irrelevant columns and separating features and target variable.",
+          "Preprocessing techniques used for numeric and categorical features."
+        ]
+      },
+      {
+        "heading": "5. Model Training",
+        "paragraphs": [
+          "The model training phase involves establishing a robust pipeline that encompasses preprocessing steps followed by logistic regression fitting. Once the pipeline is constructed, the model is fitted on the training dataset, allowing it to learn patterns that can predict customer churn.",
+          "Following model fitting, predictions are generated on the test dataset to evaluate performance."
+        ],
+        "bullets": [
+          "Creating a robust training pipeline.",
+          "Fitting the model on the training dataset."
+        ]
+      },
+      {
+        "heading": "6. Model Evaluation",
+        "paragraphs": [
+          "Evaluating the effectiveness of the logistic regression model involves utilizing several key metrics, including accuracy, ROC AUC, and a comprehensive classification report. These metrics collectively provide insights into model performance.",
+          "Understanding these metrics is vital for adequately assessing how well the model will perform in a real-world application."
+        ],
+        "bullets": [
+          "Overview of metrics: Accuracy, ROC AUC, Classification report.",
+          "Importance of these metrics in assessing model effectiveness."
+        ]
+      },
+      {
+        "heading": "7. Results and Figures",
+        "paragraphs": [
+          "The visual representations of the model's evaluation metrics, such as class distribution, confusion matrix, and ROC curve, are presented in this section. Each figure showcases important insights regarding model performance.",
+          "Interpreting these visual aids not only helps validate the model's effectiveness but also reveals areas for potential improvement."
+        ],
+        "bullets": [
+          "Class distribution analysis.",
+          "Interpretation of confusion matrix and ROC curve."
+        ]
+      },
+      {
+        "heading": "8. Discussion and Future Work",
+        "paragraphs": [
+          "This discussion encapsulates the overall model lifecycle from data loading to interpretation. Insights gleaned from the process highlight the strengths of the current modeling approach while also addressing limitations.",
+          "Future considerations for production applications include the necessity of acquiring larger datasets and implementing more robust validation techniques to ensure model reliability."
+        ],
+        "bullets": [
+          "Overview of the entire model lifecycle from loading to interpretation.",
+          "Recommendations for production use, including data scale and validation techniques."
+        ]
+      },
+      {
+        "heading": "9. Code Highlights",
+        "paragraphs": [
+          "This section provides critical code snippets that facilitate important model operations. For instance, training the model is carried out using `model.fit(X_train, y_train)`, while model accuracy is calculated with `acc = accuracy_score(y_test, y_pred)`.",
+          "Including these highlights is essential for ensuring reproducibility and understanding of the modeling process."
+        ],
+        "bullets": [
+          "Snippet for model training: `model.fit(X_train, y_train)`.",
+          "Snippet for accuracy calculation: `acc = accuracy_score(y_test, y_pred)`."
+        ]
+      }
+    ],
+    "appendix": [
+      {
+        "heading": "Appendix",
+        "items": [
+          "Sample dataset structure and description.",
+          "Additional resources for mastering logistic regression.",
+          "Glossary of terms used in the documentation."
+        ]
+      }
+    ]
+  },
+  "figure_metadata": [
+    {
+      "figure_id": "fig_01",
+      "title": "6) Figures (Results) - plt.figure(figsize=(6, 4))",
+      "image_path": "F:\\Dropbox\\Code\\notebook2doc\\result\\generated_figures\\figure_01_cell_11.png",
+      "stats": {
+        "cell_index": 11,
+        "section_hint": "6) Figures (Results)"
+      }
+    },
+    {
+      "figure_id": "fig_02",
+      "title": "6) Figures (Results) - plt.figure(figsize=(6, 4))",
+      "image_path": "F:\\Dropbox\\Code\\notebook2doc\\result\\generated_figures\\figure_02_cell_11.png",
+      "stats": {
+        "cell_index": 11,
+        "section_hint": "6) Figures (Results)"
+      }
+    },
+    {
+      "figure_id": "fig_03",
+      "title": "6) Figures (Results) - plt.figure(figsize=(6, 4))",
+      "image_path": "F:\\Dropbox\\Code\\notebook2doc\\result\\generated_figures\\figure_03_cell_11.png",
+      "stats": {
+        "cell_index": 11,
+        "section_hint": "6) Figures (Results)"
+      }
+    }
+  ],
+  "figure_descriptions": {
+    "figures": [
+      {
+        "figure_id": "fig_01",
+        "title": "Class Distribution (0=Stay, 1=Churn)",
+        "description": "This figure presents the distribution of class labels within the dataset, indicating the proportions of customers who remain (0) and those who have churned (1).",
+        "discussion": "A balanced or skewed class distribution can significantly impact model training and evaluation. Understanding this distribution is crucial for addressing potential class imbalance in predictive modeling.",
+        "business_recommendation": "Consider implementing targeted marketing strategies for customer segments that show a propensity to churn, as indicated by this distribution."
+      },
+      {
+        "figure_id": "fig_02",
+        "title": "Confusion Matrix",
+        "description": "The confusion matrix showcases the performance of the logistic regression model by displaying true positive, true negative, false positive, and false negative counts.",
+        "discussion": "This visualization allows for a quick assessment of how well the model is performing in terms of misclassifications, providing insight into areas where the model may require improvement.",
+        "business_recommendation": "Enhance the model's predictive capabilities by analyzing the types of misclassifications and refining the features or thresholds used in predictions."
+      },
+      {
+        "figure_id": "fig_03",
+        "title": "ROC Curve",
+        "description": "The ROC curve illustrates the trade-off between the true positive rate and the false positive rate at various thresholds, thereby highlighting the model's ability to distinguish between churn and non-churn customers.",
+        "discussion": "AUC (Area Under the Curve) can be used as a single scalar measure of model performance, where values closer to 1 indicate better discrimination. This aids in understanding how effectively the model can be used in a real-world scenario.",
+        "business_recommendation": "Utilize the ROC AUC metric to compare the performance of different models, ensuring that the organization invests in the most effective retention strategies based on harmful prediction thresholds."
+      }
+    ]
+  },
+  "execution_results": [
+    {
+      "cell_index": 5,
+      "section_hint": "3) Dataset Source",
+      "code_title": "data_path = Path('sample_customer_churn.csv')",
+      "output_excerpt": "customer_id  age  monthly_charges  tenure_months  support_tickets  \\\n0        C001   60            35.58             36                3   \n1        C002   26            89.29             70                1   \n2        C003   21            33.90             30                8   \n3        C004   32            93.02             70                6   \n4        C005   37           101.90              1                2   \n\n    contract_type  is_churn  \n0  Month-to-month         1  \n1        Two year         0  \n2        Two year         1  \n3  Month-to-month         1  \n4        Two year         0"
+    },
+    {
+      "cell_index": 9,
+      "section_hint": "5) Data Training",
+      "code_title": "model = Pipeline(steps=[",
+      "output_excerpt": "Accuracy: 0.800\nROC AUC:  0.692\n              precision    recall  f1-score   support\n\n           0      0.765     1.000     0.867        13\n           1      1.000     0.429     0.600         7\n\n    accuracy                          0.800        20\n   macro avg      0.882     0.714     0.733        20\nweighted avg      0.847     0.800     0.773        20"
+    },
+    {
+      "cell_index": 11,
+      "section_hint": "6) Figures (Results)",
+      "code_title": "plt.figure(figsize=(6, 4))",
+      "output_excerpt": "<Figure size 600x400 with 1 Axes>\n<Figure size 640x480 with 1 Axes>\n<Figure size 600x400 with 1 Axes>"
+    }
+  ],
+  "executed_notebook_path": "F:\\Dropbox\\Code\\notebook2doc\\result\\model_lifecycle_churn_executed.ipynb"
+}
